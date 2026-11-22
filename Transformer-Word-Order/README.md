@@ -4,7 +4,7 @@ A simple Transformer encoder built in PyTorch to answer: **Did the student help 
 
 ## Notebook
 
-Open [Transformer_Word_Order_Assignment_Completed.ipynb](Transformer_Word_Order_Assignment_Completed.ipynb) in Jupyter or Google Colab and run all cells in order. Requirements: Python, PyTorch, and Matplotlib, plus Jupyter for local notebook use. The synthetic dataset is generated inside the notebook; no dataset download or GPU is required.
+Open [Transformer_Word_Order.ipynb](Transformer_Word_Order.ipynb) in Jupyter or Google Colab and run all cells in order. Requirements: Python, PyTorch, and Matplotlib, plus Jupyter for local notebook use. The synthetic dataset is generated inside the notebook; no dataset download or GPU is required.
 
 ## Design and results
 
