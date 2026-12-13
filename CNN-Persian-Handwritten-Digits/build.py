@@ -10,24 +10,28 @@ import nbformat as nb
 from nbclient import NotebookClient
 m,c=nb.v4.new_markdown_cell,nb.v4.new_code_cell
 book=nb.v4.new_notebook(metadata={'kernelspec':dict(name='python3',display_name='Python 3',language='python')},cells=[
-m("""# Handwritten digit recognition with a small CNN
-We classify 8 × 8 grayscale images into ten digits using PyTorch. The UCI Optical Recognition of Handwritten Digits dataset provides separate training and test files. Each input pixel is a block count from 0 to 16, scaled to [0, 1]."""),
+m("""# تشخیص ارقام دست‌نویس با شبکهٔ عصبی کانولوشنی
+این نوت‌بوک بخش آموزشی پروژه را با ارقام لاتین مجموعهٔ UCI بررسی می‌کند. برای تشخیص ارقام فارسی، برنامهٔ [رقم‌خوان فارسی](app.py) از مدل جداگانهٔ هدی استفاده می‌کند.
+
+تصاویر خاکستری ۸ × ۸ پیکسل دارند. مقدار هر پیکسل از ۰ تا ۱۶ است و با تقسیم بر ۱۶ به بازهٔ صفر تا یک تبدیل می‌شود. داده‌های آموزش و آزمون در دو فایل جداگانه قرار دارند."""),
 c("""import torch, json
 from digits import data, network, train, evaluate, predict, ROOT
 torch.set_num_threads(3)
 (x, y), (xt, yt) = data()
 print('Train:', x.shape, 'Test:', xt.shape)
 assert set(y.tolist()) == set(yt.tolist()) == set(range(10))"""),
-m("""## Model and training
-A 3 × 3 convolution learns local strokes. Max pooling reduces each feature map to 4 × 4. A second convolution combines features before classification. See [digits.py](digits.py) for implementation. Enable retraining to replace the saved weights and metrics. Training uses 15 epochs, cross-entropy and Adam with a learning rate of 0.002."""),
+m("""## معماری و آموزش مدل
+لایهٔ کانولوشن اول با فیلترهای ۳ × ۳ بخش‌های کوچک خطوط را تشخیص می‌دهد. لایهٔ بیشینه‌گیری اندازهٔ هر نقشهٔ ویژگی را به ۴ × ۴ کاهش می‌دهد. لایهٔ کانولوشن دوم ویژگی‌ها را ترکیب می‌کند تا مدل بتواند رقم را تشخیص دهد.
+
+در [کد آموزش](digits.py) از تابع زیان آنتروپی متقاطع و بهینه‌ساز Adam با نرخ یادگیری ۰٫۰۰۲ برای ۱۵ دور استفاده شده است. اگر مقدار `RETRAIN` را به `True` تغییر دهید، مدل و نتایج ذخیره‌شده جایگزین می‌شوند."""),
 c("""print(network())
 RETRAIN = False
 if RETRAIN:
     losses = train(x, y)
     evaluate(xt, yt, losses)
 metrics = json.loads((ROOT/'metrics.json').read_text())"""),
-m("""## Evaluate the saved model
-Rows show true labels and columns show predicted labels. The diagonal counts correct predictions."""),
+m("""## ارزیابی مدل ذخیره‌شده
+نمودار سمت چپ کاهش خطای آموزش را نشان می‌دهد. در ماتریس سمت راست، هر سطر رقم واقعی و هر ستون پیش‌بینی مدل است. خانه‌های قطر اصلی تعداد پیش‌بینی‌های درست را نشان می‌دهند."""),
 c("""scores = predict(xt)
 labels = scores.argmax(1)
 cm = torch.bincount(10*yt+labels, minlength=100).reshape(10,10)
@@ -43,7 +47,7 @@ b.set(xticks=range(10),yticks=range(10),xlabel='Prediction',ylabel='Actual',titl
 for i,j in (cm>0).nonzero().tolist():
     b.text(j,i,int(cm[i,j]),ha='center',va='center',fontsize=8,color='white' if cm[i,j]>95 else 'black')
 plt.show()"""),
-m("## Inspect mistakes\nThese are the first five incorrect predictions in test order. A high score can still accompany a wrong answer."),
+m("## بررسی خطاها\\nدر این بخش پنج مورد نخست از پیش‌بینی‌های اشتباه را می‌بینید. در عنوان هر تصویر، رقم اول مقدار واقعی و رقم دوم پیش‌بینی مدل است."),
 c("""fig, axes = plt.subplots(1,5,figsize=(10,2.5))
 for ax, i in zip(axes, (labels!=yt).nonzero().flatten()[:5]):
     ax.imshow(xt[i,0], cmap='gray', interpolation='nearest')
