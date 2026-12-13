@@ -1,0 +1,6 @@
+torch==2.14.0
+numpy==2.2.2
+Pillow==12.2.0
+requests
+arabic-reshaper==3.1.0
+python-bidi==0.4.2
