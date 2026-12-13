@@ -47,7 +47,7 @@ b.set(xticks=range(10),yticks=range(10),xlabel='Prediction',ylabel='Actual',titl
 for i,j in (cm>0).nonzero().tolist():
     b.text(j,i,int(cm[i,j]),ha='center',va='center',fontsize=8,color='white' if cm[i,j]>95 else 'black')
 plt.show()"""),
-m("## بررسی خطاها\\nدر این بخش پنج مورد نخست از پیش‌بینی‌های اشتباه را می‌بینید. در عنوان هر تصویر، رقم اول مقدار واقعی و رقم دوم پیش‌بینی مدل است."),
+m("## بررسی خطاها\n\nدر این بخش پنج مورد نخست از پیش‌بینی‌های اشتباه را می‌بینید. در عنوان هر تصویر، رقم اول مقدار واقعی و رقم دوم پیش‌بینی مدل است."),
 c("""fig, axes = plt.subplots(1,5,figsize=(10,2.5))
 for ax, i in zip(axes, (labels!=yt).nonzero().flatten()[:5]):
     ax.imshow(xt[i,0], cmap='gray', interpolation='nearest')
