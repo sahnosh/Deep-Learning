@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+main{--ink:#252041;--sub:#625f7b;--line:#e4e1f0;--violet:#5540bc;font:16px/1.8 Tahoma,"Segoe UI",sans-serif;color:var(--ink);max-width:1040px;margin:auto;text-align:right}
+header,.brand,.privacy,.heading,nav,.actions,.hero,.score,.art,#alphabet{display:flex;align-items:center;gap:10px}
+header,.heading{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid #dedbea}
+.brand{color:var(--violet);font-size:26px;font-weight:bold}
+.privacy,small,#badge,p{color:var(--sub);font-size:13px}
+i{width:9px;height:9px;border-radius:50%;background:#13876e;box-shadow:0 0 0 4px #d8eee7}
+h1,h2,p{margin:0;padding:0;line-height:1.8}
+h1{font-size:clamp(21px,3.2vw,30px);margin-top:20px}
+h2{font-size:19px}
+p{font-size:15px}
+.panels{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:20px 0}
+section,details{border:1px solid var(--line);border-radius:22px;background:#fff;padding:22px;min-width:0;box-shadow:0 6px 24px #32265406}
+details{padding:13px 22px;border-radius:15px}
+summary{cursor:pointer;font-weight:bold;font-size:14px}
+button{color:var(--sub);border:0;padding:8px 14px;border-radius:10px;background:#f3f2f8;font:bold 14px/1.8 Tahoma,sans-serif;cursor:pointer}
+button:hover{filter:brightness(.95)}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #db8437;outline-offset:2px}
+nav{background:#f3f2f8;border-radius:13px;padding:4px}
+nav button{flex:1;padding:6px}
+nav [aria-pressed=true]{background:#fff;color:var(--violet);box-shadow:0 1px 5px #3025701a}
+#paper,#drop{position:relative;display:grid;place-items:center;border:1.5px dashed #b8b1da;border-radius:16px;overflow:hidden;margin:16px 0;min-height:206px;aspect-ratio:12/7;background:radial-gradient(#e2dff2 1px,transparent 1.2px) center/18px 18px}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#hint{pointer-events:none;color:#797190;background:#fff;padding:0 10px}
+#drop{background:#faf9ff;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#prompt,#idle,#status,.mini{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+#drop.over{background:#eee9ff}
+#prompt svg{color:var(--violet)}
+#original{max-width:90%;height:62%;object-fit:contain}
+#submit,#pick{background:var(--violet);color:white}
+#submit{flex:1}
+#badge{background:#f3f2f9;border-radius:20px;padding:4px 10px;font-size:12px}
+#idle,#status{min-height:300px}
+#idle p{max-width:250px;font-size:14px}
+.art{direction:ltr;gap:0;margin:8px 0 24px}
+.art span{display:grid;place-items:center;width:68px;height:83px;border-radius:16px;font-size:38px;font-weight:bold;transform:rotate(-12deg);color:#924a27;background:#ffe4cd}
+.art span+span{background:#5741b9;color:white;transform:translateY(-12px);z-index:1;margin:0 -6px}
+.art span:last-child{transform:rotate(13deg);background:#d6f4ec;color:#146752;z-index:0}
+.hero{background:#f4f2ff;padding:12px 18px;border-radius:16px;margin:16px 0 10px;font-size:13px;color:var(--sub)}
+.hero b{display:block;font-size:18px;color:var(--ink)}
+#letter{font-size:58px;line-height:1.6;color:var(--violet);min-width:70px;text-align:center}
+.mini{margin-inline-start:auto;gap:2px}
+#tile{width:64px;height:64px;image-rendering:pixelated;border-radius:10px}
+.score{margin-bottom:4px}
+.score b{font-size:20px;width:35px;text-align:center}
+.score span{min-width:63px;text-align:left;font-size:14px}
+progress{appearance:none;background:#eeedf4;overflow:hidden;height:9px;width:100%;border:0;border-radius:10px;accent-color:var(--violet)}
+progress::-webkit-progress-bar{background:#eeedf4}
+progress::-webkit-progress-value{background:#6552ce;border-radius:10px}
+#alphabet{flex-wrap:wrap;margin:14px 0}
+#alphabet span{font-size:18px;font-weight:bold;background:#f3f2fa;padding:2px 8px;border-radius:8px}
+@media(max-width:780px){.panels{grid-template-columns:1fr}section{padding:16px}#idle,#status{min-height:215px}.actions button{padding:9px 10px}.privacy{font-size:11px}#paper,#drop{min-height:0}.hero{padding:10px}#prompt{gap:2px}#prompt svg{height:25px}}
+@media(max-width:430px){#drop{min-height:190px}.actions{gap:5px}button{font-size:13px}}

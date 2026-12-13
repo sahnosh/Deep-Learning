@@ -1,0 +1,35 @@
+<main dir="rtl" lang="fa">
+<header>
+<div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 27 8 12 20 7l5 5-5 12zM5 27l9-9M18 5l9 9 3-3-9-9z"/><circle cx="15.5" cy="16.5" r="2.2"/></svg>قلم</div>
+<div class="privacy"><i></i>پردازش روی همین کمپیوتر</div>
+</header>
+<h1>تشخیص حروف دست‌نویس فارسی</h1>
+<p>یک حرف را به‌تنهایی بنویسید یا عکس آن را انتخاب کنید. نقطه‌ها را فراموش نکنید.</p>
+<div class="panels">
+<section>
+<nav><button id="draw" aria-pressed="true">نوشتن با قلم</button><button id="upload" aria-pressed="false">انتخاب عکس</button></nav>
+<div id="paper"><canvas width="720" height="420" aria-label="محل نوشتن حرف"></canvas><span id="hint">اینجا بنویسید</span></div>
+<div id="drop" hidden>
+<input type="file" accept="image/png,image/jpeg,image/bmp,image/webp" hidden>
+<div id="prompt"><svg width="42" height="42" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V3M7 8l5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+<b>عکس را اینجا رها کنید</b>
+<small>تا ۱۰ مگابایت · <bdi>PNG, JPG, BMP, WEBP</bdi></small></div>
+<img hidden alt="عکس انتخاب‌شده" id="original">
+<button id="pick">انتخاب فایل</button>
+</div>
+<div class="actions"><button id="submit">تشخیص حرف</button><button id="undo">برگشت</button><button id="clear">پاک کردن</button></div>
+</section>
+<section aria-live="polite">
+<div class="heading"><h2>نتیجهٔ تشخیص</h2><span id="badge">در انتظار ورودی</span></div>
+<div id="idle"><div class="art" aria-hidden="true"><span>گ</span><span>پ</span><span>ژ</span></div>
+<b>حرف شما چیست؟</b><p>سه پیش‌بینی برتر مدل در این بخش نمایش داده می‌شود.</p></div>
+<div id="status" hidden></div>
+<div id="answer" hidden>
+<div class="hero"><strong id="letter"></strong><div>حرف پیشنهادی<b id="name"></b></div><div class="mini"><img id="tile" alt="ورودی پردازش‌شده"><small>ورودی مدل</small></div></div>
+<div id="scores"></div><small id="note"></small>
+</div>
+</section>
+</div>
+<details><summary>راهنمای حروف و روش نوشتن</summary><div id="alphabet"></div>
+<p>مدل ۳۲ حرف فارسی و «آ» را تشخیص می‌دهد. برای عکس، روی کاغذ بدون خط با قلم تیره بنویسید و حاشیه‌های اضافی را برش دهید. این برنامه برای واژه، جمله یا عدد آموزش ندیده است.</p></details>
+</main>
