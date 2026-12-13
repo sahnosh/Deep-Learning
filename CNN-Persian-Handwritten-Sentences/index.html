@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمله‌خوان | دست‌خط فارسی</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><span class="logo"><svg viewBox="0 0 28 28"><path d="M4 22 6 15 19 2l5 5-13 13zM16 5l5 5M14 24h10M5 6h5M5 10h2"/></svg></span>جمله‌خوان</div>
+<div class="private"><i></i> پردازش روی همین کمپیوتر</div>
+</div></header>
+<main class="wrap">
+<h1>دست‌خط فارسی را به متن تبدیل کنید</h1>
+<p>یک جمله بنویسید یا عکس دست‌خط خود را انتخاب کنید. سپس متن را بررسی، ویرایش و ذخیره کنید.</p>
+<section>
+<div class="bar controls">
+<nav><button aria-pressed="true" id="pen"><svg viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></svg>نوشتن با قلم</button>
+<button aria-pressed="false" id="photo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>انتخاب عکس</button></nav>
+<div id="tools"><button class="soft" id="example">نمونهٔ چاپی</button><label for="width">ضخامت قلم</label><input id="width" type="range" min="4" max="24" value="10">
+<button id="undo" class="soft" disabled><svg viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12H9M9 4 4 9l5 5"/></svg>برگشت</button></div>
+</div>
+<div id="pad"><canvas width="1800" height="414" aria-label="محل نوشتن جمله"></canvas>
+<div id="hint">اینجا یک جمله بنویسید</div></div>
+<div id="drop" hidden><input type="file" accept="image/png,image/jpeg,image/bmp,image/webp" id="file" hidden>
+<div id="prompt"><svg viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+<b>عکس را اینجا رها کنید</b><small>تا ۱۰ مگابایت · <bdi>PNG, JPG, WEBP, BMP</bdi></small></div>
+<img hidden id="original" alt="عکس انتخاب‌شده"><button id="pick" class="soft">انتخاب فایل</button></div>
+<div class="bar actions"><div class="inline"><button id="read">خواندن دست‌خط <span>←</span></button><button id="clear" class="soft">پاک کردن قلم</button></div>
+<div class="inline"><label for="count">تعداد سطر</label><select id="count"><option value="0">خودکار</option><option value="1">۱</option><option value="2">۲</option><option value="3">۳</option><option value="4">۴</option><option value="5">۵</option><option value="6">۶</option><option value="7">۷</option><option value="8">۸</option></select></div></div>
+</section>
+<section id="result"><div class="bar"><h2>متن شناسایی‌شده</h2>
+<div class="inline"><button id="copy" disabled class="soft"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>کپی</button><button id="save" disabled class="soft"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ذخیرهٔ متن</button></div></div>
+<textarea id="text" rows="2" dir="rtl" placeholder="متن شما پس از تشخیص اینجا نمایش داده می‌شود." aria-label="متن قابل ویرایش" spellcheck="false"></textarea>
+<div class="bar meta"><span id="status" role="status">آمادهٔ خواندن</span><span id="stats">۰ کلمه</span></div></section>
+<footer>برای نتیجهٔ بهتر، سطرها را افقی و با فاصله بنویسید. اگر سطرها به هم چسبیدند، تعداد آن‌ها را دستی انتخاب کنید.</footer>
+</main></body></html>

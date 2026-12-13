@@ -1,0 +1,3 @@
+*.pdiparams binary
+data/inference.json -text
+data/persian_arabic_bina02_dict.txt -text

@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#1a2945;--mid:#556580;--line:#dfe5ef;--blue:#334fc1;--tint:#edf1ff}
+body{margin:0;background:#f3f6fb;color:var(--ink);font:15px/1.8 Tahoma,'Segoe UI',sans-serif}
+.wrap{width:min(1020px,92%);margin:auto}
+header{background:#172947;color:white}
+.bar,.brand,.private,.inline,button,nav,#tools{display:flex;align-items:center;gap:12px}
+.bar{justify-content:space-between;flex-wrap:wrap}
+header .bar{height:68px}
+.brand{font-size:22px;font-weight:bold}
+.logo{color:#183451;background:#85e3ce;display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.logo svg{width:28px;height:28px}
+.private{font-size:13px;color:#e4edf9}
+i{width:8px;height:8px;border-radius:100%;background:#85e3ce;box-shadow:0 0 0 4px #85e3ce20}
+h1{font-size:clamp(22px,3vw,29px);margin:18px 0 0}
+p{margin:0 0 17px;color:var(--mid)}
+section{border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 18px #213b6a06;padding:18px 22px;background:white;margin-bottom:16px}
+button,select{border:none;font:600 14px/1.7 Tahoma,sans-serif;border-radius:10px;cursor:pointer;padding:9px 15px}
+button{background:var(--blue);color:white;gap:8px;justify-content:center}
+.soft,nav button,select{background:#f0f3f9;color:#3e5071}
+button:hover:enabled{filter:brightness(.95)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #4c84cd;outline-offset:2px}
+nav{border-radius:12px;background:#f0f3f9;gap:4px;padding:4px}
+nav button{padding:6px 15px}
+nav [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #20365821}
+#tools,.actions label,.meta,small,footer{font-size:13px;color:var(--mid)}
+input{width:100px;accent-color:var(--blue)}
+#pad,#drop{margin:16px 0;border-radius:13px;position:relative;overflow:hidden;display:grid;place-items:center;background:#fbfcff;border:1px solid #d7deec}
+#pad{aspect-ratio:100/23;background:linear-gradient(transparent 72%,#c4d3ed 72%,#c4d3ed calc(72% + 1px),transparent calc(72% + 1px)),radial-gradient(#dfe6f2 .85px,transparent 1px) center/16px 16px,#fbfcff}
+canvas{position:absolute;width:100%;height:100%;cursor:crosshair;touch-action:none}
+#hint{pointer-events:none;color:#75829e;font-size:18px;background:#fbfcff;padding:0 12px}
+#drop,#prompt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#drop{border:2px dashed #bac9e7;min-height:215px;padding:10px}
+#prompt svg{width:40px;height:40px;color:var(--blue)}
+#original{max-width:100%;max-height:290px;object-fit:contain}
+#drop.over{background:var(--tint)}
+#read{padding:10px 26px;gap:22px}
+#read span{font-size:20px;line-height:1}
+select{padding:6px 10px}
+h2{font-size:18px;margin:0}
+#result button,#undo{font-size:13px;padding:6px 12px}
+#result button:enabled{color:var(--blue);background:var(--tint)}
+textarea{width:100%;display:block;resize:vertical;margin:13px 0 8px;background:#fbfcff;color:var(--ink);border:1px solid var(--line);border-radius:12px;font:18px/1.95 Tahoma,sans-serif;padding:10px 15px;min-height:90px}
+textarea::placeholder{color:#7c899e;font-size:14px}
+#status.busy{color:var(--blue)}
+#status.error{color:#aa3a24}
+footer{padding:0 6px 24px}
+@media(max-width:740px){
+section{padding:14px}header .bar{height:60px}.private{font-size:11px}.brand{font-size:18px}.logo{width:32px;height:32px}
+.controls nav,.controls #tools{width:100%;justify-content:space-between}nav button{flex:1;padding:7px 1px}
+#pad{aspect-ratio:2.3}p{font-size:14px}
+.actions .inline:first-child{flex:1}#read{flex:1;padding:10px 14px;gap:10px}
+button{font-size:13px;padding:8px 12px}#result button{padding:6px 10px}h2{font-size:16px}
+}
+@media(max-width:490px){.actions .inline{width:100%;justify-content:space-between}#result button svg{display:none}#tools,.bar,.inline{gap:7px}#result button{padding:6px 8px;font-size:12px}#width{width:30%}#hint{font-size:15px}}
+#example{padding:6px 10px;font-size:13px}#tools{flex-wrap:wrap} @media(max-width:540px){#tools{font-size:12px}#tools input{max-width:17%}#tools button{padding:5px;font-size:12px}#read{gap:6px;padding:9px 6px}#pad{aspect-ratio:2.8}}
