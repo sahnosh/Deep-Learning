@@ -12,15 +12,25 @@ p = predict(x)
 score, pred = p.max(1)
 metrics = json.loads((ROOT / "metrics.json").read_text())
 assert metrics["correct"] == int((pred == y).sum())
-fig, axes = plt.subplots(2, 5, figsize=(10, 4.7), facecolor="#f5f8fa")
-fig.suptitle(f"Handwritten digits    /    {metrics['accuracy']:.2%} test accuracy", size=17, weight="bold")
-for ax, i in zip(axes.flat, range(10)):
-    ax.imshow(x[i, 0], cmap="gray", interpolation="nearest", vmin=0, vmax=1)
+from persian import DIGITS, prepare_image, load_model, predict as classify
+
+original, tile = prepare_image(ROOT / "example_5.png")
+scores = classify(load_model(), tile)
+best = max(range(10), key=scores.__getitem__)
+fig = plt.figure(figsize=(10, 3.8), facecolor="#f1f6f6")
+ink, teal = "#142e43", "#09695e"
+fig.text(.05, .86, "Persian handwritten digit recognition", size=20, weight="bold", color=ink)
+fig.text(.05, .765, "Hoda test sample   /   True label: ۵ (five)", size=12, color=teal)
+for left, image, label in [(.05, original, "Handwriting"), (.365, tile, "CNN input  ·  22 × 22")]:
+    ax = fig.add_axes([left,.18,.24,.51])
+    ax.imshow(image, cmap="gray", interpolation="nearest")
     ax.set_axis_off()
-    ax.set_title(f"True {y[i]}   /   CNN {pred[i]}", fontsize=10,
-                 color="#03695e" if y[i] == pred[i] else "#bb3423")
-fig.subplots_adjust(top=.81,bottom=.05,hspace=.39,wspace=.16,left=.03,right=.97)
-fig.savefig(ROOT / "preview.png", dpi=120)
+    fig.text(left+.12,.075,label,ha="center",color=ink,size=12)
+fig.text(.80,.46,DIGITS[best],size=92,ha="center",va="center",color=teal,weight="bold")
+fig.text(.80,.21, f"Model score: {scores[best]:.2%}" if scores[best]<.9999 else "Model score > 99.99%",
+         ha="center",size=11,color=teal)
+fig.text(.80,.075,"Prediction",ha="center",size=12,color=ink)
+fig.savefig(ROOT / "preview.png", dpi=130)
 rows = [[int(y[i]), int(pred[i]), round(float(score[i])*100, 2),
          (x[i].flatten()*16).int().tolist()] for i in range(len(y))]
 page = (ROOT / "template.html").read_text(encoding="utf8")

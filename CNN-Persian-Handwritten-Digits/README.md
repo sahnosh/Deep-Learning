@@ -1,66 +1,48 @@
 # CNN-Persian-Handwritten-Digits
 
-<div dir="rtl" lang="fa">
+A small convolutional neural network (CNN) reads one handwritten Persian digit **۰–۹** from an image. The Streamlit app has a right-to-left Persian interface and runs locally.
 
-## تشخیص ارقام دست‌نویس فارسی
+## Example · Persian digit ۵
 
-این برنامه با یک شبکهٔ عصبی کانولوشنی (CNN) رقم فارسی **۰ تا ۹** را از روی عکس می‌خواند. عکس را با دکمهٔ «انتخاب عکس» باز کنید یا آن را داخل کادر رها کنید. برای آزمایش بدون فایل، روی یکی از نمونه‌های ۷، ۸ یا ۱ بزنید.
+The handwritten **۵** (five) below comes from the Hoda test set. The app isolates the ink, centers it on a 22 × 22 grid and predicts **۵**.
 
-برنامه عکس اصلی، تصویر پردازش‌شده و سه پیش‌بینی برتر را همراه با امتیاز مدل نشان می‌دهد. عکس روی همین کمپیوتر پردازش می‌شود و برنامه آن را در پوشهٔ پروژه ذخیره نمی‌کند.
+![A handwritten Persian ۵, its processed CNN input and the predicted digit ۵](preview.png)
 
-## اجرای برنامه
+Try the [sample image](example_5.png) in the app or run the first cell of the [notebook](CNN_Handwritten_Digits.ipynb) to reproduce the prediction.
 
-هر دو مدل آموزش‌دیده در این پوشه قرار دارند. برای اجرای برنامه نیازی به دریافت داده‌های آموزشی یا آموزش دوباره نیست. با پایتون ۳٫۱۱ در پوشهٔ پروژه، فرمان‌های زیر را اجرا کنید. نصب وابستگی‌ها فقط برای بار اول لازم است.
+## Run the app
 
-</div>
+From this directory, use Python 3.11 and run the following commands. Both trained models are included.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-<div dir="rtl" lang="fa">
+On Windows, you can also double-click [Start.cmd](Start.cmd) after installing the dependencies.
 
-در ویندوز پس از نصب وابستگی‌ها، با دوبار کلیک روی [Start.cmd](Start.cmd) هم می‌توانید برنامه را باز کنید.
+1. Click **انتخاب عکس** (Choose image), drop a photo into the upload area or select a built-in example.
+2. Compare the original image with the processed input. If the crop includes shadows or extra marks, try a closer photo.
+3. Review the three highest model scores. Click **پاک کردن** (Clear) to start over.
 
-## راهنمای انتخاب عکس
+Use dark ink on plain white paper. The app accepts PNG, JPEG, WebP and BMP images up to 10 MB. It processes images on your computer without saving uploads to the project folder. It supports single digits only.
 
-- فقط یک رقم را با قلم پررنگ روی کاغذ سفید و بدون خط بنویسید.
-- در نور یکنواخت عکس بگیرید و حاشیه‌های اضافی را برش دهید.
-- عکس باید از نوع PNG، JPG، WEBP یا BMP و حداکثر ۱۰ مگابایت باشد.
+## Persian model results
 
-برنامه برای خواندن کلمه، جمله یا عدد چندرقمی طراحی نشده است. اگر بخشی از رقم در تصویر پردازش‌شده دیده نمی‌شود، عکس دیگری را امتحان کنید.
+The [Persian CNN](persian.py) trained on 60,000 Hoda examples for five epochs. It correctly classified **19,684 of 20,000 test images (98.42%)**. This accuracy measures performance on the Hoda test set. Lighting, camera angle and handwriting can affect results on personal photos. A model score describes one prediction and does not measure test accuracy.
 
-## مدل فارسی و نتیجهٔ آزمون
+Run `python train_persian.py` to download the [Hoda data](https://github.com/amir-saniyan/HodaDatasetReader) if needed, retrain the classifier and replace [persian.pt](persian.pt) and [persian_metrics.json](persian_metrics.json). The sample above is the first digit labeled 5 in the Hoda test file, displayed with dark ink and a white margin.
 
-مدل [persian.pt](persian.pt) با ۶۰٬۰۰۰ نمونه از مجموعهٔ هدی طی پنج دور آموزش دید. از ۲۰٬۰۰۰ تصویر آزمون، ۱۹٬۶۸۴ تصویر را درست تشخیص داد. **دقت ۹۸٫۴۲٪** مربوط به آزمون هدی است. کیفیت عکس‌های موبایل، نور و زاویهٔ دوربین می‌توانند نتیجه را تغییر دهند.
+## Separate UCI experiment
 
-[کد پردازش تصویر](persian.py) رقم را از زمینه جدا می‌کند و آن را در مرکز یک تصویر ۲۲ × ۲۲ پیکسلی قرار می‌دهد. [نتیجهٔ آزمون](persian_metrics.json) و [کد آموزش](train_persian.py) در همین پوشه قرار دارند.
+The second part of the notebook explores an independent model trained on 3,823 images of Western digits. It classified 1,724 of 1,797 test images correctly (95.94%). Open [Explore.html](Explore.html) locally to filter these predictions by digit or inspect mistakes.
 
-برای آموزش دوباره، فرمان زیر داده‌های [هدی](https://github.com/amir-saniyan/HodaDatasetReader) را در صورت نیاز دریافت می‌کند، مدل و نتایج فارسی را جایگزین می‌کند و نمونه‌ها را در پوشهٔ `data` می‌سازد.
-
-</div>
-
-```bash
-python train_persian.py
-```
-
-<div dir="rtl" lang="fa">
-
-## آزمایش آموزشی با ارقام لاتین
-
-[نوت‌بوک آموزشی](CNN_Handwritten_Digits.ipynb) یک مدل جداگانه را روی تصاویر ۸ × ۸ پیکسلی مجموعهٔ UCI بررسی می‌کند. این مدل با ۳٬۸۲۳ تصویر آموزش دید و ۱٬۷۲۴ مورد از ۱٬۷۹۷ تصویر آزمون را درست تشخیص داد. دقت آن **۹۵٫۹۴٪** بود.
-
-برای مقایسهٔ پیش‌بینی‌های درست و اشتباه، فایل [Explore.html](Explore.html) را روی کمپیوتر خود در مرورگر باز کنید.
-
-![ده تصویر نخست آزمون و پیش‌بینی مدل](preview.png)
-
-برای تکرار آزمایش، فرمان‌های زیر را در محیطی با هستهٔ پایتون ۳ برای ژوپیتر اجرا کنید. فرمان اول مدل لاتین و نتایج آن را جایگزین می‌کند. دو فرمان بعدی گزارش، تصویر و نوت‌بوک را بازسازی می‌کنند.
-
-</div>
+To reproduce this experiment with a Python 3 Jupyter kernel, run the following commands in order.
 
 ```bash
 python digits.py
 python report.py
 python build.py
 ```
+
+The first command replaces the UCI model and metrics. The second rebuilds the UCI explorer and the Persian preview using their respective checkpoints. The last executes and saves the notebook.
