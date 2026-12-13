@@ -2,4 +2,5 @@ data/
 __pycache__/
 .venv/
 .ipynb_checkpoints/
-.streamlit/
+.streamlit/*
+!.streamlit/config.toml
