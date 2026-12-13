@@ -64,9 +64,3 @@ python digits.py
 python report.py
 python build.py
 ```
-
-<div dir="rtl" lang="fa">
-
-منبع داده‌های لاتین، [مجموعهٔ تشخیص نوری ارقام دست‌نویس دانشگاه UCI](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits)، اثر E. Alpaydin و C. Kaynak با مجوز [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) است. اندازهٔ تصاویر برای نمایش در کنار پیش‌بینی مدل تغییر کرده است.
-
-</div>
