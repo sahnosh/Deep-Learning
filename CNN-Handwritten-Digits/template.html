@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handwritten digits · CNN</title>
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:1000px;background:#f3f6fa;color:#16273e;font:16px system-ui}
+h1{letter-spacing:-1px;margin:8px 0}b{color:#056a60}nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0}
+button,select{padding:10px 16px;border:1px solid #bbc9d9;border-radius:10px;background:white;font:inherit;color:inherit;cursor:pointer}
+button{background:#173952;color:white}button:disabled{opacity:.4}
+main{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+article{background:white;border-radius:15px;padding:15px;line-height:1.7;border:1px solid #dde4eb}
+canvas{width:100%;image-rendering:pixelated;border-radius:8px}small{color:#50647c}.miss{color:#aa3822}
+</style>
+<body><b>COMPUTER VISION &nbsp; / &nbsp; CNN</b><h1>Handwritten digits</h1>
+<p id="summary"></p><nav><select aria-label="Prediction type" id="filter"><option>All predictions</option><option>Mistakes</option><option>Correct</option></select>
+<select aria-label="True digit" id="digit"><option>All digits</option></select><span id="count"></span></nav>
+<main></main><footer><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></footer>
+<small>UCI Optical Recognition of Handwritten Digits · Official test set · Scores are model outputs, not calibrated probabilities.</small>
+<script>
+const data=/*DATA*/[], el=id=>document.getElementById(id), right=data.filter(([a,b])=>a===b).length;
+el('summary').textContent=(100*right/data.length).toFixed(2)+'% accuracy · '+right+' correct · '+(data.length-right)+' mistakes';
+for(let i=0;i<10;i++)el('digit').add(new Option('Actual '+i));
+let start=0;
+function show(offset){
+start=offset;
+const mode=el('filter').selectedIndex,digit=el('digit').selectedIndex-1;
+const list=data.filter(([a,b])=>(digit<0||a===digit)&&(!mode||(mode===1?a!==b:a===b)));
+const grid=document.querySelector('main');grid.replaceChildren();
+el('count').textContent=list.length+' examples';
+for(const [a,b,s,pixels] of list.slice(start,start+10)){
+const card=document.createElement('article');
+card.innerHTML='<canvas width="8" height="8"></canvas><br>Actual '+a+' · <b class="'+(a===b?'':'miss')+'">CNN '+b+'</b><br><small>Score '+s+'%</small>';
+const ctx=card.querySelector('canvas').getContext('2d');
+pixels.forEach((v,i)=>{ctx.fillStyle='hsl(165,45%,'+(6+v*5.7)+'%)';ctx.fillRect(i%8,i>>3,1,1)});
+grid.append(card)}
+el('page').textContent=list.length?(start/10+1)+' / '+Math.ceil(list.length/10):'No examples';
+el('prev').disabled=!start;el('next').disabled=start+10>=list.length}
+el('filter').onchange=el('digit').onchange=()=>show(0);
+el('next').onclick=()=>show(start+10);el('prev').onclick=()=>show(start-10);show(0);
+</script></body></html>
