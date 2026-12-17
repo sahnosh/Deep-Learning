@@ -1,10 +1,10 @@
-# عکس‌گو · Image Captioning
+# Image Captioning with ViT and GPT-2
 
 Generate a short English caption for a photograph on a CPU. The Persian right-to-left interface supports file selection, drag and drop, editable text, copying and UTF-8 downloads. The initial example runs through the same model as an uploaded photo.
 
 ## Run locally
 
-Use Python 3.11. From this folder on a fresh installation run
+Use Python 3.11. For the first run, open a terminal in the project folder and run the following commands.
 
 ```shell
 python -m pip install -r requirements.txt
@@ -14,9 +14,15 @@ python app.py
 
 The initial download is about 245 MB. On Windows, double-click **Start.cmd** after setup. Open http://127.0.0.1:8543/ if the browser does not open automatically. Close the server window or press Ctrl+C to stop.
 
-## Use
+## How to use the app
 
-Choose **انتخاب عکس** or drop a JPG, PNG, BMP or WebP file on the preview. Captioning starts automatically. The maximum file size is 10 MiB and the maximum image area is 25 megapixels. Edit the caption and use **کپی متن** or **ذخیرهٔ متن** before changing pictures. **تولید توضیح** regenerates the caption and replaces edits.
+The interface is in Persian. The instructions below use English translations of the button labels.
+
+1. Click **Select Photo** (the upload icon) or drag a JPG, PNG, BMP or WebP file onto the preview. The app accepts images up to 10 MiB and 25 megapixels.
+2. The app generates an English caption automatically. Review the text and edit it directly in the caption box.
+3. Click **Copy Text** to copy the caption to the clipboard or **Save Text** to download it as a UTF-8 text file.
+
+Save any edits before selecting another photo or clicking **Generate Caption** (the sparkle icon). Both actions replace the current text.
 
 ## How it works
 
@@ -29,4 +35,3 @@ Images are processed in memory by a loopback-only server. Once the model and Pyt
 - [Original ViT-GPT2 model by nlpconnect](https://huggingface.co/nlpconnect/vit-gpt2-image-captioning)
 - [Quantized ONNX conversion and vocabulary by Xenova](https://huggingface.co/Xenova/vit-gpt2-image-captioning/tree/077550ae0729f9af280c9d885ea9b0380fc8e815)
 - [Sample dog photograph from PyTorch Hub](https://github.com/pytorch/hub/blob/master/images/dog.jpg)
-
