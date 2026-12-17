@@ -1,0 +1,21 @@
+<!doctype html>
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نماگو | توصیف ویدیو</title><link rel="stylesheet" href="style.css"><script defer src="ui.js"></script></head>
+<body><header><nav><strong><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#98f2ce"/><path d="M9 10h18v13H16l-7 5z" fill="#103733"/><path d="M16 13v7l6-3.5z" fill="#98f2ce"/></svg>نماگو</strong><small>پردازش روی همین کمپیوتر</small></nav></header>
+<main><h1>از ویدیو به متن</h1><p>ویدیو را انتخاب کنید تا برای صحنه‌های آن توضیح انگلیسی همراه با زمان نمایش ساخته شود.</p>
+<section>
+<article><div class="row"><h2><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/></svg>ویدیوی ورودی</h2><button id="sample" class="link">ویدیوی نمونه</button></div>
+<div id="drop"><video controls playsinline preload="auto" id="player" dir="ltr" aria-label="پخش ویدیو"></video></div>
+<div class="row meta"><span id="name" dir="auto"></span><span id="info" dir="ltr"></span></div>
+<div class="row"><label for="step">طول هر بخش</label><select id="step"><option value="0">خودکار</option><option value="2">۲ ثانیه</option><option value="5">۵ ثانیه</option><option value="10">۱۰ ثانیه</option></select></div>
+<input hidden type="file" id="file" accept="video/mp4,video/webm,video/ogg,.mov">
+<div class="actions"><button id="choose"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>انتخاب ویدیو</button><button id="go">توصیف ویدیو</button></div>
+</article>
+<article><div class="row"><h2><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M6 11h4m4 0h4M6 15h12"/></svg>توضیح صحنه‌ها</h2><span class="chip">English</span></div>
+<div class="row meta"><span id="state" role="status"></span><span id="total"></span></div>
+<progress id="progress" value="0" max="1"></progress>
+<div id="list"></div>
+<p class="note">با کلیک روی زمان، همان بخش را ببینید. متن را پیش از ذخیره بررسی و ویرایش کنید.</p>
+<div class="actions"><button id="copy">کپی متن</button><button id="txt">متن TXT</button><button id="srt">زیرنویس SRT</button></div>
+</article></section>
+<footer>فایل MP4 یا WebM تا ۵ دقیقه را روی پخش‌کننده رها کنید. برنامه تصویر را تحلیل می‌کند و گفتار را به متن تبدیل نمی‌کند.</footer></main></body></html>
