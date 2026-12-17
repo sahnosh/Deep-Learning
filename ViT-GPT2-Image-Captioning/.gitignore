@@ -1,0 +1,6 @@
+model/
+*.part
+*.log
+__pycache__/
+.venv/
+tests/cats.png

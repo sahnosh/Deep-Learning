@@ -1,0 +1,58 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>عکس‌گو | توصیف تصویر</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e35;background:#f5f7f6;font:15px/1.9 Tahoma,Arial,sans-serif}header{background:#102f34;color:white}nav,main{width:min(1120px,92%);margin:auto}nav,.row,button,.brand,.tabs{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:76px}.brand{font-size:23px;font-weight:bold}.logo{display:grid;place-items:center;border-radius:14px;width:44px;height:44px;background:#a4f0cd;color:#103d39}.logo svg{width:29px;height:29px}svg{width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;flex:none}small{font-size:13px;color:#52696d}nav small{color:#ccede2;display:flex;align-items:center;gap:9px}nav small:before{content:'';width:8px;height:8px;border-radius:50%;background:#84e4bd;box-shadow:0 0 0 5px #ffffff0d}h1{font-size:clamp(25px,3vw,36px);line-height:1.55;margin:34px 0 4px;letter-spacing:-1px}p{margin:0;color:#52696d}.intro{margin-bottom:24px}section{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}article{background:white;border-radius:22px;padding:23px;border:1px solid #dce5e3;box-shadow:0 8px 28px #14393806;display:flex;flex-direction:column;gap:16px;min-width:0}h2{font-size:18px;margin:0;display:flex;align-items:center;gap:9px}h2 svg,.link{color:#06755f}button{font:inherit;font-weight:bold;border:0;cursor:pointer;justify-content:center;transition:background .18s;border-radius:12px;min-height:46px;background:#eff5f3;padding:8px 17px;color:#184c47}button:hover{background:#deeae6}button:disabled{opacity:.5;cursor:default}button.link{background:none;font-size:13px;min-height:34px;padding:2px 4px}.link:hover{text-decoration:underline}.primary{background:#08765f;color:white;flex:1}.primary:hover{background:#075e50}.photo{position:relative;background:#eef2f1;cursor:pointer;border-radius:15px;overflow:hidden;height:clamp(260px,35vh,395px);display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:contain;position:absolute}.photo.over,.photo:focus-visible{outline:3px dashed #07836c;outline-offset:3px}.tag{background:#e4f7ef;color:#12664f;font:600 13px Arial;padding:6px 12px;border-radius:20px}.meta{font-size:13px;color:#617477}.meta span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.meta b{font-weight:normal;flex:none}.editor{display:flex;flex-direction:column;flex:1;background:#f5f9f8;border-radius:15px;border:1px solid #dae8e4;padding:19px;min-height:215px}.editor:focus-within{border-color:#159579}textarea{background:none;border:none;outline:none;width:100%;resize:none;flex:1;font:500 23px/1.6 'Segoe UI',Arial;color:#123d38}.editor small{font-size:12px}.tabs button{flex:1}.hint{font-size:13px;line-height:2}.foot{display:flex;justify-content:space-between;margin:20px auto 30px;gap:12px;flex-wrap:wrap;color:#5a7275;font-size:13px}.foot b{font:600 12px/2 monospace;letter-spacing:1px}#status{color:#126c59}#status.error{color:#ae3827}#file{display:none}@media(max-width:850px){section{grid-template-columns:1fr;gap:16px}main{max-width:650px}h1{margin-top:21px}article{padding:16px;gap:12px}nav{height:65px}.photo{height:280px}textarea{font-size:20px}button{font-size:14px;padding:8px 11px}}@media(max-width:440px){.brand{font-size:19px}nav small{font-size:11px}h2{font-size:16px}.photo{height:230px}.tabs{gap:6px}button{font-size:13px}.intro{font-size:14px}}
+</style>
+<header><nav><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v8a3 3 0 0 1-3 3H9l-5 3V4Z M5 16l5-5 3 3 2-2 5 5"/><circle cx="15" cy="8" r="1"/></svg></span>عکس‌گو</div><small>پردازش روی همین کمپیوتر</small></nav></header>
+<main><h1>از عکس به متن</h1><p class="intro">عکس خود را انتخاب کنید تا هوش مصنوعی آن را در یک جملهٔ انگلیسی توصیف کند.</p>
+<section><article><div class="row"><h2><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 2-2 6 6"/></svg>تصویر ورودی</h2><button class="link" id="sample">عکس نمونه</button></div>
+<div class="photo" id="drop" tabindex="0" role="button" aria-label="انتخاب عکس یا رها کردن فایل"><img id="preview" alt="پیش‌نمایش تصویر" src="/dog.jpg"></div>
+<div class="row meta"><span dir="auto" id="filename">عکس نمونه</span><b dir="ltr" id="info"></b></div>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+<div class="tabs"><button id="choose"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>انتخاب عکس</button><button class="primary" id="run"><svg viewBox="0 0 24 24"><path d="m10 3 2.6 7.4L20 13l-7.4 2.6L10 23l-2.6-7.4L0 13l7.4-2.6ZM19 1v6m-3-3h6"/></svg>تولید توضیح</button></div></article>
+<article><div class="row"><h2><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M10 20h10"/></svg>توضیح تصویر</h2><span class="tag">English</span></div>
+<div class="editor"><textarea dir="auto" lang="en" aria-label="توضیح قابل ویرایش" id="output" placeholder="…"></textarea><div class="row"><small id="status" role="status"></small><small id="words"></small></div></div>
+<p class="hint">مدل ممکن است در تشخیص اشیا یا جزئیات اشتباه کند. پیش از ذخیره، متن را بررسی و ویرایش کنید.</p>
+<div class="tabs"><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>کپی متن</button><button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>ذخیرهٔ متن</button></div></article></section>
+<div class="foot"><span>عکس را روی کادر رها کنید یا از کمپیوتر انتخاب کنید. حداکثر ۱۰ مگابایت</span><b dir="ltr">ViT + GPT-2</b></div></main>
+<script>
+const $=id=>document.getElementById(id), out=$('output'),pad=$('drop'),pic=$('preview'),file=$('file')
+let current=null,url='',busy=false
+function message(s,error=false){$('status').textContent=s;$('status').className=error?'error':''}
+function count(){let t=out.value.trim();$('words').textContent=(t?t.split(/\s+/).length:0).toLocaleString('fa')+' کلمه';$('save').disabled=$('copy').disabled=!t}
+out.oninput=()=>{count();message('ویرایش شد')}
+function dimensions(){$('info').textContent=pic.naturalWidth+' × '+pic.naturalHeight+' px'}
+pic.onload=dimensions
+async function generate(){
+ if(busy)return
+ busy=true;out.readOnly=true
+ for(let id of ['choose','sample','run'])$(id).disabled=true
+ message('در حال بررسی تصویر…')
+ try{
+ let blob=current||await (await fetch('/dog.jpg')).blob()
+ let res=await fetch('/caption',{method:'POST',headers:{'X-Caption':'1'},body:blob})
+ if(!res.ok)throw Error()
+ out.value=(await res.json()).caption;message('آمادهٔ ویرایش')
+ }catch{message('تولید توضیح ممکن نشد. دوباره تلاش کنید.',true)}
+ finally{busy=false;out.readOnly=false;count();for(let id of ['choose','sample','run'])$(id).disabled=false}
+}
+async function select(f){
+ if(busy)return
+ if(f&&(!/^image\/(jpeg|png|webp|bmp)$/.test(f.type)||f.size>10485760))return message('عکس JPG، PNG، WebP یا BMP تا ۱۰ مگابایت انتخاب کنید.',true)
+ let next=f?URL.createObjectURL(f):'/dog.jpg',im=new Image();im.src=next
+ try{await im.decode();if(im.width*im.height>25000000)throw Error()}
+ catch{URL.revokeObjectURL(next);return message('عکس معتبر تا ۲۵ مگاپیکسل انتخاب کنید.',true)}
+ if(url)URL.revokeObjectURL(url)
+ current=f;url=f?next:'';pic.src=next;$('filename').textContent=f?f.name:'عکس نمونه'
+ out.value='';count();generate()
+}
+$('choose').onclick=pad.onclick=()=>{if(!busy)file.click()}
+pad.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pad.click()}}
+file.onchange=()=>{if(file.files.length)select(file.files[0]);file.value=''}
+pad.ondragover=e=>{e.preventDefault();pad.classList.add('over')}
+pad.ondragleave=()=>pad.classList.remove('over')
+pad.ondrop=e=>{e.preventDefault();pad.ondragleave();if(e.dataTransfer.files.length)select(e.dataTransfer.files[0])}
+$('sample').onclick=()=>select(null);$('run').onclick=generate
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.value);message('کپی شد')}catch{out.select();message('برای کپی Ctrl+C را بزنید')}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}));a.download='caption.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+count();if(pic.complete)dimensions();generate()
+</script></html>
