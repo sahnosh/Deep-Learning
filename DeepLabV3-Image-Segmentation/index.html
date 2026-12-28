@@ -1,0 +1,77 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ناحیه‌نما | بخش‌بندی تصویر</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#183347;font:15px/1.9 Tahoma,Arial,sans-serif}header{background:#142d43;color:white}nav,main{width:min(1180px,93%);margin:auto}nav,.row,.brand,button{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:72px}.brand{font-size:23px;font-weight:bold}.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#a9d8ff;color:#163c60}svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav small{color:#c9e4f5}nav small:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#86e4c6;margin-left:9px}h1{font-size:clamp(26px,3vw,38px);margin:26px 0 0;line-height:1.6}p,small,footer{margin:0;color:#536a7c}.intro{margin-bottom:22px}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px}article{background:white;border:1px solid #dce5ec;border-radius:22px;padding:22px;box-shadow:0 8px 24px #14354d08;display:flex;flex-direction:column;gap:15px;min-width:0}h2{font-size:18px;margin:0}.stage{height:clamp(280px,42vh,480px);border-radius:16px;background:#152738;display:grid;grid-template: minmax(0,1fr)/minmax(0,1fr);overflow:hidden;position:relative;cursor:pointer}.stage.over{outline:3px dashed #358bdd;outline-offset:3px}canvas{width:100%;height:100%;object-fit:contain;display:block}button{border:0;border-radius:12px;padding:10px 14px;font:700 14px/1.7 Tahoma,Arial;color:#245579;background:#eaf2fa;cursor:pointer;justify-content:center}button:hover{background:#d9e8f8}button:disabled{opacity:.5;cursor:default}.primary{background:#176bb2;color:white}.primary:hover{background:#10558e}.link{background:none;padding:4px}.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.actions button{flex:1}.tabs button.on{background:#d8e9fa;color:#125996;box-shadow:inset 0 0 0 1px #87b9e5}.meta,.note,footer{font-size:13px}.chip{background:#e4f2ff;color:#195e9b;font:bold 12px/2 Arial;padding:5px 12px;border-radius:20px}.control{background:#f0f6fc;border-radius:14px;padding:13px}input[type=range]{width:100%;accent-color:#176bb2}#list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto}.item{display:flex;align-items:center;gap:9px;border:1px solid #dce6ee;padding:9px 11px;border-radius:12px;cursor:pointer}.swatch{width:16px;height:16px;border-radius:5px;flex:none}.pct{margin-right:auto;color:#376488;font:600 13px Arial}.empty{padding:24px;text-align:center;color:#536a7c}#status{color:#186a9e}.error{color:#a93b31!important}footer{margin:18px 0 28px}#file{display:none}@media(max-width:820px){.grid{grid-template-columns:1fr}article{padding:16px}.stage{height:320px}nav{height:62px}}@media(max-width:440px){nav small{font-size:11px}.brand{font-size:19px}button{font-size:12px;padding:8px}}
+</style></head><body>
+<header><nav><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></span>ناحیه‌نما</div><small>پردازش روی همین کمپیوتر</small></nav></header>
+<main><h1>بخش‌بندی تصویر</h1><p class="intro">ناحیه‌های تصویر را با رنگ‌های متفاوت ببینید و ماسک نتیجه را ذخیره کنید.</p>
+<div class="grid"><article><div class="row"><h2>نمای تصویر</h2><button id="sample" class="link">عکس نمونه</button></div>
+<div class="stage" id="drop" role="button" tabindex="0" aria-label="انتخاب عکس"><canvas id="canvas"></canvas></div>
+<div class="tabs"><button data-mode="original">عکس اصلی</button><button data-mode="overlay" class="on">رنگ روی عکس</button><button data-mode="mask">ماسک</button></div>
+<div class="row meta"><span id="name">عکس نمونه</span><span id="size" dir="ltr"></span></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+<div class="actions"><button class="primary" id="choose">انتخاب عکس</button><button id="save" disabled>ذخیرهٔ نمای فعلی</button></div></article>
+<article><div class="row"><h2>ناحیه‌های شناسایی‌شده</h2><span class="chip">DeepLabV3</span></div>
+<div class="control"><div class="row"><label for="opacity">شفافیت رنگ</label><b id="value" dir="ltr">55%</b></div><input type="range" min="0" max="100" value="55" id="opacity"></div>
+<div class="row meta"><span id="status" role="status">در حال بررسی…</span><b id="count"></b></div>
+<div id="list"><div class="empty">در انتظار نتیجه</div></div>
+<p class="note">با انتخاب هر دسته، رنگ آن را پنهان یا نمایان کنید. درصد، سهم تقریبی آن دسته از پیکسل‌های تصویر پردازش‌شده است.</p>
+</article></div><footer>عکس را روی تصویر رها کنید. فرمت‌های JPG، PNG، BMP و WebP تا ۱۰ مگابایت پشتیبانی می‌شوند.</footer></main>
+<script>
+const $=id=>document.getElementById(id),c=$('canvas'),ctx=c.getContext('2d'),drop=$('drop')
+let image=null,mask=null,classes=[],hidden=new Set(),mode='overlay',url='',busy=false
+const off=document.createElement('canvas'),oc=off.getContext('2d',{willReadFrequently:true})
+const color=a=>'rgb('+a.join(',')+')'
+function draw(){
+ if(!image||!mask)return
+ c.width=mask.width;c.height=mask.height
+ off.width=c.width;off.height=c.height;oc.drawImage(mask,0,0)
+ let pixels=oc.getImageData(0,0,c.width,c.height),d=pixels.data
+ const exclude=new Set(classes.filter(x=>hidden.has(x.id)).map(x=>x.color.join(',')))
+ for(let i=0;i<d.length;i+=4)if(exclude.has(d[i]+','+d[i+1]+','+d[i+2]))d[i+3]=0
+ oc.putImageData(pixels,0,0)
+ if(mode==='mask'){ctx.drawImage(off,0,0);return}
+ ctx.drawImage(image,0,0,c.width,c.height)
+ if(mode==='overlay'){ctx.globalAlpha=Number($('opacity').value)/100;ctx.drawImage(off,0,0);ctx.globalAlpha=1}
+}
+function list(){
+ $('list').replaceChildren();$('count').textContent=classes.length.toLocaleString('fa')+' دسته'
+ if(!classes.length){let e=document.createElement('div');e.className='empty';e.textContent='دسته‌ای شناسایی نشد.';$('list').append(e)}
+ for(const item of classes){
+  let l=document.createElement('label');l.className='item'
+  let check=document.createElement('input');check.type='checkbox';check.checked=!hidden.has(item.id)
+  check.onchange=()=>{check.checked?hidden.delete(item.id):hidden.add(item.id);draw()}
+  let sw=document.createElement('i');sw.className='swatch';sw.style.background=color(item.color)
+  let name=document.createElement('span');name.textContent=item.fa+' · '+item.name
+  let pct=document.createElement('b');pct.className='pct';pct.textContent=item.percent+'%'
+  l.append(check,sw,name,pct);$('list').append(l)
+ }
+}
+async function load(file){
+ if(busy)return
+ if(file&&(!['image/jpeg','image/png','image/webp','image/bmp'].includes(file.type)||file.size>10485760)){$('status').textContent='فرمت یا اندازهٔ عکس معتبر نیست.';return}
+ busy=true;$('choose').disabled=$('sample').disabled=$('save').disabled=true;$('status').textContent='در حال بخش‌بندی…';$('status').className=''
+ let next=''
+ try{
+  const blob=file||await (await fetch('/sample.jpg')).blob()
+  next=URL.createObjectURL(blob);let im=new Image();im.src=next;await im.decode()
+  let res=await fetch('/segment',{method:'POST',headers:{'X-Segment':'1'},body:blob})
+  if(!res.ok)throw Error()
+  let data=await res.json(),m=new Image();m.src='data:image/png;base64,'+data.mask;await m.decode()
+  if(url)URL.revokeObjectURL(url);url=next;image=im;mask=m;classes=data.classes;hidden.clear()
+  $('name').textContent=file?file.name:'عکس نمونه';$('size').textContent=data.width+' × '+data.height
+  $('status').textContent='آمادهٔ بررسی';list();draw()
+ }catch{if(next)URL.revokeObjectURL(next);$('status').textContent='پردازش عکس ممکن نشد.';$('status').className='error'}
+ finally{busy=false;$('choose').disabled=$('sample').disabled=false;$('save').disabled=!image}
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));draw()})
+$('opacity').oninput=()=>{$('value').textContent=$('opacity').value+'%';draw()}
+$('choose').onclick=drop.onclick=()=>$('file').click()
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}}
+$('file').onchange=()=>{if($('file').files.length)load($('file').files[0]);$('file').value=''}
+$('sample').onclick=()=>load(null)
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
+drop.ondragleave=()=>drop.classList.remove('over')
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files.length)load(e.dataTransfer.files[0])}
+$('save').onclick=()=>c.toBlob(blob=>{if(!blob)return;let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=mode+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)},'image/png')
+load(null)
+</script></body></html>
